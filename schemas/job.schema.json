@@ -1,0 +1,267 @@
+{
+  "$defs": {
+    "BudgetOnLimit": {
+      "enum": [
+        "ask_user",
+        "pause",
+        "reduce_scope"
+      ],
+      "title": "BudgetOnLimit",
+      "type": "string"
+    },
+    "BudgetPolicy": {
+      "properties": {
+        "max_total_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 100000,
+          "title": "Max Total Tokens"
+        },
+        "max_input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Input Tokens"
+        },
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Tokens"
+        },
+        "max_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Cost"
+        },
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "max_model_calls": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 25,
+          "title": "Max Model Calls"
+        },
+        "max_vision_frames": {
+          "default": 24,
+          "title": "Max Vision Frames",
+          "type": "integer"
+        },
+        "max_revisions": {
+          "default": 3,
+          "title": "Max Revisions",
+          "type": "integer"
+        },
+        "warning_percent": {
+          "default": 70,
+          "title": "Warning Percent",
+          "type": "integer"
+        },
+        "strong_warning_percent": {
+          "default": 90,
+          "title": "Strong Warning Percent",
+          "type": "integer"
+        },
+        "hard_stop_percent": {
+          "default": 100,
+          "title": "Hard Stop Percent",
+          "type": "integer"
+        },
+        "on_limit": {
+          "$ref": "#/$defs/BudgetOnLimit",
+          "default": "ask_user"
+        }
+      },
+      "title": "BudgetPolicy",
+      "type": "object"
+    },
+    "JobStageRecord": {
+      "properties": {
+        "stage_id": {
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/StageStatus",
+          "default": "pending"
+        },
+        "input_hash": {
+          "default": "",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completed At"
+        }
+      },
+      "required": [
+        "stage_id"
+      ],
+      "title": "JobStageRecord",
+      "type": "object"
+    },
+    "JobStatus": {
+      "enum": [
+        "pending",
+        "running",
+        "paused",
+        "failed",
+        "completed",
+        "cancelled"
+      ],
+      "title": "JobStatus",
+      "type": "string"
+    },
+    "StageStatus": {
+      "enum": [
+        "pending",
+        "completed",
+        "failed",
+        "skipped"
+      ],
+      "title": "StageStatus",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "workflow": {
+      "title": "Workflow",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/JobStatus",
+      "default": "pending"
+    },
+    "params": {
+      "additionalProperties": true,
+      "title": "Params",
+      "type": "object"
+    },
+    "budget_policy": {
+      "$ref": "#/$defs/BudgetPolicy"
+    },
+    "stages": {
+      "items": {
+        "$ref": "#/$defs/JobStageRecord"
+      },
+      "title": "Stages",
+      "type": "array"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "project_id",
+    "workflow"
+  ],
+  "title": "JobRecord",
+  "type": "object"
+}

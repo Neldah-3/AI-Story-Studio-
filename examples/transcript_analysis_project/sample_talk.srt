@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:08,500
+Selamat datang di catatan lapangan ekspedisi mercusuar utara pada siang hari yang cerah.
+
+2
+00:00:09,000 --> 00:00:18,000
+Arsiparis menemukan buku catatan tua yang mencatat sinyal kapal sebelum badai datang.
+
+3
+00:00:19,000 --> 00:00:28,000
+Pertanyaan besarnya adalah siapa yang menyalakan lampu suar terakhir kali sebelum pelabuhan ditutup.

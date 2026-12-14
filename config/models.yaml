@@ -1,0 +1,52 @@
+default_provider: mock
+default_text_model: mock-story-v1
+
+providers:
+  mock:
+    type: mock
+    models:
+      mock-story-v1:
+        max_context_tokens: 32768
+        max_output_tokens: 4096
+        supports_text: true
+        supports_structured_output: true
+        supports_vision: false
+        supports_tool_calling: false
+      mock-vision-v1:
+        max_context_tokens: 32768
+        max_output_tokens: 4096
+        supports_text: true
+        supports_structured_output: true
+        supports_vision: true
+        supports_tool_calling: false
+
+  local:
+    type: openai_compatible
+    base_url: "${LOCAL_MODEL_BASE_URL}"
+    api_key_env: LOCAL_MODEL_API_KEY
+    timeout_seconds: 120
+    models:
+      local-model-name:
+        max_context_tokens: 32768
+        max_output_tokens: 4096
+        supports_text: true
+        supports_structured_output: true
+        supports_vision: false
+        supports_tool_calling: false
+
+routing:
+  input_analysis:
+    preferred_capabilities: [text, structured_output]
+    cost_preference: low
+  planning:
+    preferred_capabilities: [text, structured_output]
+    cost_preference: balanced
+  writing:
+    preferred_capabilities: [text]
+    cost_preference: quality
+  review:
+    preferred_capabilities: [text, structured_output]
+    cost_preference: balanced
+  vision:
+    preferred_capabilities: [vision]
+    fallback_policy: skip_with_notice
