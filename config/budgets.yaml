@@ -1,0 +1,15 @@
+thresholds:
+  warning_percent: 70
+  strong_warning_percent: 90
+  hard_stop_percent: 100
+
+defaults:
+  max_total_tokens: 100000
+  max_input_tokens: null
+  max_output_tokens: null
+  max_cost: null
+  currency: USD
+  max_model_calls: 25
+  max_vision_frames: 24
+  max_revisions: 3
+  on_limit: ask_user

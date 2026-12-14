@@ -1,0 +1,21 @@
+language: id
+output:
+  type: short_story
+  length: medium
+  chapter_count: auto
+  target_words: 1500
+quality_mode: balanced
+video:
+  visual_analysis: true
+  max_frames: 24
+  sampling_mode: adaptive
+budget:
+  require_estimate: true
+  hard_limit: null
+  on_limit: ask_user
+memory:
+  enabled: true
+  auto_commit_canon: false
+logging:
+  level: INFO
+  debug_raw_payloads: false

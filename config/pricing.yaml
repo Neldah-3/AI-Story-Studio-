@@ -1,0 +1,17 @@
+updated_at: "2026-12-14"
+currency: USD
+providers:
+  mock:
+    mock-story-v1:
+      input_per_1k_tokens: 0.0
+      output_per_1k_tokens: 0.0
+      billing_type: mock
+    mock-vision-v1:
+      input_per_1k_tokens: 0.0
+      output_per_1k_tokens: 0.0
+      billing_type: mock
+  local:
+    local-model-name:
+      input_per_1k_tokens: 0.0
+      output_per_1k_tokens: 0.0
+      billing_type: local_zero_cost

@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:05,000
+Adegan pembuka berlangsung pada siang hari di stasiun lama.
+
+2
+00:00:06,000 --> 00:00:12,000
+Tokoh utama membawa tas kulit berisi peta tua.
